@@ -135,7 +135,7 @@ async function parseWithClaude(
     const anthropic = getAnthropic();
     if (!anthropic) {
       return {
-        model: 'claude-3.5-haiku',
+        model: 'claude-haiku-4.5',
         data: null,
         confidence: 0,
         error: 'API key not configured',
@@ -144,7 +144,7 @@ async function parseWithClaude(
     }
 
     const message = await anthropic.messages.create({
-      model: 'claude-3-5-haiku-20241022',
+      model: 'claude-haiku-4-5-20251001',
       max_tokens: 4000,
       temperature: 0.1,
       system: RCM_EXTRACTION_SYSTEM_PROMPT,
@@ -171,7 +171,7 @@ Return only the JSON object.`,
       if (jsonMatch) {
         const parsed = JSON.parse(jsonMatch[0]);
         return {
-          model: 'claude-3.5-haiku',
+          model: 'claude-haiku-4.5',
           data: normalizeExtractedData(parsed),
           confidence: 0.95,
           responseTime: Date.now() - startTime,
@@ -180,7 +180,7 @@ Return only the JSON object.`,
     }
 
     return {
-      model: 'claude-3.5-haiku',
+      model: 'claude-haiku-4.5',
       data: null,
       confidence: 0,
       error: 'No valid JSON in response',
@@ -189,7 +189,7 @@ Return only the JSON object.`,
   } catch (error) {
     console.error('[Claude] Parsing failed:', error);
     return {
-      model: 'claude-3.5-haiku',
+      model: 'claude-haiku-4.5',
       data: null,
       confidence: 0,
       error: error instanceof Error ? error.message : 'Unknown error',
@@ -220,7 +220,7 @@ async function parseWithGemini(
     }
 
     const model = genAI.getGenerativeModel({
-      model: 'gemini-2.5-flash-preview-05-20',
+      model: 'gemini-2.5-flash',
       generationConfig: {
         temperature: 0.1,
         maxOutputTokens: 2000,
