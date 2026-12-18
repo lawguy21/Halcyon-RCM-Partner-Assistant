@@ -120,7 +120,6 @@ async function main() {
       vendor: 'Epic',
       description: 'Standard Epic EHR patient financial export format',
       organizationId: hospital1.id,
-      isDemoData: true,
       mappings: [
         { sourceColumn: 'PAT_MRN', targetField: 'mrn', required: true },
         { sourceColumn: 'ACCOUNT_NUM', targetField: 'accountNumber', required: true },
@@ -149,7 +148,6 @@ async function main() {
       vendor: 'Cerner',
       description: 'Standard Cerner patient financial data export',
       organizationId: hospital2.id,
-      isDemoData: true,
       mappings: [
         { sourceColumn: 'MRN', targetField: 'mrn', required: true },
         { sourceColumn: 'Acct', targetField: 'accountNumber', required: true },
@@ -366,7 +364,6 @@ async function main() {
         entityId: hospital1.id,
         userId: adminUser.id,
         details: { name: hospital1.name, type: hospital1.type },
-        isDemoData: true,
       },
       {
         action: 'CREATE',
@@ -374,7 +371,6 @@ async function main() {
         entityId: hospitalUser1.id,
         userId: adminUser.id,
         details: { email: hospitalUser1.email, role: hospitalUser1.role },
-        isDemoData: true,
       },
       {
         action: 'IMPORT',
@@ -382,7 +378,6 @@ async function main() {
         entityId: import1.id,
         userId: hospitalUser1.id,
         details: { filename: import1.filename, totalRows: import1.totalRows },
-        isDemoData: true,
       },
       {
         action: 'CREATE',
@@ -390,7 +385,6 @@ async function main() {
         entityId: epicPreset.id,
         userId: hospitalUser1.id,
         details: { name: epicPreset.name, vendor: epicPreset.vendor },
-        isDemoData: true,
       },
     ],
   });
